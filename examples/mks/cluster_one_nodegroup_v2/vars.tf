@@ -36,6 +36,19 @@ variable "subnet_id" {
   default = null
 }
 
+# Ranges of the node subnet, the pods and the services. If omitted, the API uses its defaults.
+variable "subnet_cidr" {
+  default = null
+}
+
+variable "kube_pods_cidr" {
+  default = null
+}
+
+variable "kube_service_cidr" {
+  default = null
+}
+
 variable "maintenance_window_start" {
   default = null
 }
@@ -46,10 +59,6 @@ variable "segment" {
 
 variable "nodes_count" {
   default = 3
-}
-
-variable "affinity_policy" {
-  default = null
 }
 
 variable "cpus" {

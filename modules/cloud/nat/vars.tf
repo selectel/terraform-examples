@@ -20,3 +20,7 @@ variable "dns_nameservers" {
     "188.93.17.19",
   ]
 }
+
+variable "enable_dhcp" {
+  default = true
+}

@@ -12,6 +12,10 @@ Terraform module to create a NAT objects in project
 
   * `subnet_cidr` - OpenStack Networking Subnet CIDR (Default: "192.168.0.0/24").
 
+  * `dns_nameservers` - DNS servers of the subnet (Default: Selectel DNS servers "188.93.16.19" and "188.93.17.19").
+
+  * `enable_dhcp` - Enables or disables DHCP in the subnet (Default: true). Set `false` for a subnet of a Managed Kubernetes cluster.
+
 ## Outputs
 
   * `router_id` - UUID of the created router.

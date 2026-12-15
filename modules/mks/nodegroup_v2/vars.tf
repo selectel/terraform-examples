@@ -1,13 +1,15 @@
 variable "cluster_id" {}
 
+variable "project_id" {
+  default = null
+}
+
+variable "pool" {}
+
 variable "segment" {}
 
 variable "nodes_count" {
   default = 1
-}
-
-variable "affinity_policy" {
-  default = null
 }
 
 variable "cpus" {
@@ -51,7 +53,7 @@ variable "taints" {
 variable "dedicated_nodegroup_config" {
   type = object({
     service_uuid             = string
-    price_plan_name          = string
+    price_plan_uuid          = string
     root_size_gb             = optional(number)
     create_storage_partition = optional(bool)
     currency                 = optional(string)

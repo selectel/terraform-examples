@@ -32,6 +32,22 @@ variable "subnet_id" {
   default = null
 }
 
+variable "subnet_cidr" {
+  default = null
+}
+
+variable "cloud_subnet_cidr" {
+  default = null
+}
+
+variable "kube_pods_cidr" {
+  default = null
+}
+
+variable "kube_service_cidr" {
+  default = null
+}
+
 variable "maintenance_window_start" {
   default = null
 }

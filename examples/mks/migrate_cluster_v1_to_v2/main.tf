@@ -11,17 +11,6 @@ provider "selectel" {
   auth_url    = var.auth_url
 }
 
-# selectel_mks_nodegroup_v2 takes the project from the provider configuration.
-provider "selectel" {
-  alias       = "project"
-  username    = var.username
-  password    = var.password
-  domain_name = var.domain_name
-  auth_region = var.pool
-  auth_url    = var.auth_url
-  project_id  = module.project.project_id
-}
-
 moved {
   from = module.kubernetes_cluster.selectel_mks_cluster_v1.cluster_1
   to   = module.kubernetes_cluster.selectel_mks_cluster_v2.cluster_1
@@ -56,14 +45,12 @@ module "kubernetes_cluster" {
 
 module "kubernetes_nodegroup" {
   source = "../../../modules/mks/nodegroup_v2"
-  providers = {
-    selectel = selectel.project
-  }
 
   cluster_id                   = module.kubernetes_cluster.cluster_id
+  project_id                   = module.kubernetes_cluster.project_id
+  pool                         = module.kubernetes_cluster.pool
   segment                      = var.segment
   nodes_count                  = var.nodes_count
-  affinity_policy              = var.affinity_policy
   cpus                         = var.cpus
   ram_mb                       = var.ram_mb
   volume_gb                    = var.volume_gb

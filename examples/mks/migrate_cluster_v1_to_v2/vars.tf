@@ -52,10 +52,6 @@ variable "nodes_count" {
   default = 3
 }
 
-variable "affinity_policy" {
-  default = null
-}
-
 variable "cpus" {
   default = 2
 }

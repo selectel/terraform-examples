@@ -39,17 +39,12 @@ or export `OS_REGION_NAME` and `OS_AUTH_URL`.
     * cluster: keep `cluster_name` spelled as in `_v1`. The API stores the cluster name in lower case, and the
     provider compares it case-insensitively;
 
-    * nodegroup: `availability_zone` is now `segment`; remove `project_id`, `region` and `keypair_name`.
+    * nodegroup: `availability_zone` is now `segment` and `region` is now `pool`; keep `project_id`.
 
-    `zonal`, `enable_pod_security_policy` and `keypair_name` are removed from the `_v2` resources:
+    `zonal`, `enable_pod_security_policy`, `keypair_name` and `affinity_policy` are removed from the `_v2` resources:
     remove them from the configuration.
 
-2. Add a `selectel` provider with `project_id` and pass it to the nodegroup module, as `selectel.project` in `main.tf`:
-`selectel_mks_nodegroup_v2` takes the project from the provider configuration. As an alternative,
-set the `INFRA_PROJECT_ID` environment variable. The `project_id` must be the project of the cluster, which is
-the `project_id` of the `_v1` nodegroup. With clusters in several projects, use one provider alias per project.
-
-3. Add a `moved` block for the cluster and for each of its nodegroups. Move a cluster together with all
+2. Add a `moved` block for the cluster and for each of its nodegroups. Move a cluster together with all
 its nodegroups in the same run:
 
     ```hcl
@@ -64,18 +59,18 @@ its nodegroups in the same run:
     }
     ```
 
-4. Run `terraform plan`. Every resource must show `has moved to` and no changes. If the plan shows
+3. Run `terraform plan` with refresh enabled, without `-refresh=false`. Every resource must show `has moved to` and no changes. If the plan shows
 any error, `must be replaced` or `forces replacement`, stop and do not apply. If it shows other
 changes, compare the `_v2` arguments with the cluster: the values that `_v1` kept in the state are now
 compared with the `_v2` configuration.
 
-5. Run `terraform apply` to save the moved state. No API changes are made.
+4. Run `terraform apply` to save the moved state. No API changes are made.
 
-6. You can delete the `moved` blocks after every workspace that uses the configuration has applied them.
+5. You can delete the `moved` blocks after every workspace that uses the configuration has applied them.
 
 ## Earlier Terraform versions
 
-Terraform earlier than 1.8.0 cannot move state between resource types. Do steps 1 and 2 above, delete the `moved` blocks, lower
+Terraform earlier than 1.8.0 cannot move state between resource types. Do step 1 above, delete the `moved` blocks, lower
 `required_version` in `versions.tf`, then remove the `_v1` resources from the state without destroying them
 and import the `_v2` ones (in Terraform 1.7, `removed` blocks with `destroy = false` can replace
 `terraform state rm`):
@@ -92,9 +87,9 @@ terraform import module.kubernetes_nodegroup.selectel_mks_nodegroup_v2.nodegroup
 ```
 
 Then run `terraform plan`. If it shows any error, `must be replaced` or `forces replacement`, stop and
-do not apply. The API does not return `cpus`, `ram_mb` and `affinity_policy` of a nodegroup, so
-they stay empty after the import; the next `terraform apply` fills them from the configuration and does not
-recreate the nodegroup. See the provider guide for the details.
+do not apply. The API does not return `cpus` and `ram_mb` of a cloud nodegroup, so after the import the plan
+replaces the nodegroup: add `cloud_nodegroup_config.cpus` and `cloud_nodegroup_config.ram_mb` to
+`lifecycle.ignore_changes` of the nodegroup, or move with `moved` blocks instead. See the provider guide for the details.
 
 # Example usage
 

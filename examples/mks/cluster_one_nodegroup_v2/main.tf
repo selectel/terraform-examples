@@ -7,17 +7,6 @@ provider "selectel" {
   auth_url    = var.auth_url
 }
 
-# selectel_mks_nodegroup_v2 takes the project from the provider configuration.
-provider "selectel" {
-  alias       = "project"
-  username    = var.username
-  password    = var.password
-  domain_name = var.domain_name
-  auth_region = var.pool
-  auth_url    = var.auth_url
-  project_id  = module.project.project_id
-}
-
 module "project" {
   source = "../../../modules/cloud/project"
 
@@ -40,20 +29,21 @@ module "kubernetes_cluster" {
   enable_patch_version_auto_upgrade = var.enable_patch_version_auto_upgrade
   network_id                        = var.network_id
   subnet_id                         = var.subnet_id
+  subnet_cidr                       = var.subnet_cidr
+  kube_pods_cidr                    = var.kube_pods_cidr
+  kube_service_cidr                 = var.kube_service_cidr
   maintenance_window_start          = var.maintenance_window_start
   enable_audit_logs                 = var.enable_audit_logs
 }
 
 module "kubernetes_nodegroup" {
   source = "../../../modules/mks/nodegroup_v2"
-  providers = {
-    selectel = selectel.project
-  }
 
   cluster_id                   = module.kubernetes_cluster.cluster_id
+  project_id                   = module.kubernetes_cluster.project_id
+  pool                         = module.kubernetes_cluster.pool
   segment                      = var.segment
   nodes_count                  = var.nodes_count
-  affinity_policy              = var.affinity_policy
   cpus                         = var.cpus
   ram_mb                       = var.ram_mb
   volume_gb                    = var.volume_gb

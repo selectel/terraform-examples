@@ -9,3 +9,8 @@ output "project_id" {
 output "pool" {
   value = selectel_mks_cluster_v2.cluster_1.pool
 }
+
+output "kubeconfig" {
+  value     = data.selectel_mks_kubeconfig_v2.kubeconfig.raw_config
+  sensitive = true
+}

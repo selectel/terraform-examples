@@ -7,37 +7,20 @@ provider "selectel" {
   auth_url    = var.auth_url
 }
 
-# selectel_mks_nodegroup_v2 takes the project from the provider configuration,
-# and a dedicated nodegroup also takes the pool from it.
-provider "selectel" {
-  alias       = "project"
-  username    = var.username
-  password    = var.password
-  domain_name = var.domain_name
-  auth_region = var.pool
-  auth_url    = var.auth_url
-  project_id  = module.project.project_id
-  region      = var.pool
-}
-
 module "project" {
   source = "../../../modules/cloud/project"
 
   project_name = var.project_name
 }
 
-data "selectel_dedicated_location_v1" "server_location" {
-  project_id = module.project.project_id
-  filter {
-    name = var.segment
-  }
+data "selectel_dedicated_configuration_v1" "server_config" {
+  project_id  = module.project.project_id
+  deep_filter = jsonencode({ name = var.server_config_name })
 }
 
-data "selectel_dedicated_configuration_v1" "server_config" {
-  project_id = module.project.project_id
+data "selectel_dedicated_price_plan_v1" "server_price_plan" {
   filter {
-    name        = var.server_config_name
-    location_id = data.selectel_dedicated_location_v1.server_location.locations[0].id
+    name = var.price_plan_name
   }
 }
 
@@ -62,18 +45,17 @@ module "kubernetes_cluster" {
 
 module "kubernetes_nodegroup" {
   source = "../../../modules/mks/nodegroup_v2"
-  providers = {
-    selectel = selectel.project
-  }
 
   cluster_id  = module.kubernetes_cluster.cluster_id
+  project_id  = module.kubernetes_cluster.project_id
+  pool        = module.kubernetes_cluster.pool
   segment     = var.segment
   nodes_count = var.nodes_count
   cidr        = var.cidr
 
   dedicated_nodegroup_config = {
     service_uuid             = data.selectel_dedicated_configuration_v1.server_config.configurations[0].id
-    price_plan_name          = var.price_plan_name
+    price_plan_uuid          = data.selectel_dedicated_price_plan_v1.server_price_plan.price_plans[0].id
     root_size_gb             = var.root_size_gb
     create_storage_partition = var.create_storage_partition
     currency                 = var.currency

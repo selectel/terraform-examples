@@ -28,6 +28,15 @@ It replaces the [cluster](../cluster) module, which uses `selectel_mks_cluster_v
 
   * `subnet_id` - (Optional) An OpenStack Networking service subnet ID.
 
+  * `subnet_cidr` - (Optional) CIDR of the node subnet that the API creates for a `CLOUD` cluster, for example, `10.223.0.0/16`.
+  Not used with `subnet_id`.
+
+  * `cloud_subnet_cidr` - (Optional) CIDR of the cloud subnet of the master nodes of a `DEDICATED` cluster.
+
+  * `kube_pods_cidr` - (Optional) Private IPv4 range of the pods, from `/12` to `/16`, for example, `10.12.0.0/16`.
+
+  * `kube_service_cidr` - (Optional) Private IPv4 range of the Kubernetes services, for example, `10.112.0.0/12`.
+
   * `maintenance_window_start` - (Optional) UTC time in "hh:mm:ss" format of when the cluster will start its maintenance tasks.
 
   * `enable_audit_logs` - Enables or disables collection of audit logs, sent as `kubernetes_options.audit_logs.enabled`. Learn how to [configure export of audit logs to a logging system](https://docs.selectel.ru/en/cloud/managed-kubernetes/clusters/logs/#configure-export-of-audit-logs).
@@ -43,3 +52,6 @@ It replaces the [cluster](../cluster) module, which uses `selectel_mks_cluster_v
   * `project_id` - ID of the Cloud project of where the cluster is located.
 
   * `pool` - Cloud pool of where the cluster is located.
+
+  * `kubeconfig` - Raw kubeconfig of the cluster from the `selectel_mks_kubeconfig_v2` data source. Sensitive:
+  read it with `terraform output -raw kubeconfig`.

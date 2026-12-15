@@ -5,10 +5,16 @@ resource "selectel_mks_nodegroup_v2" "nodegroup_1" {
   segment     = var.segment
   nodes_count = var.nodes_count
 
+  enable_autoscale    = var.enable_autoscale
+  autoscale_min_nodes = var.autoscale_min_nodes
+  autoscale_max_nodes = var.autoscale_max_nodes
+  preemptible         = var.preemptible
+
   # Exactly one of the two configs is set: a dedicated one when given, a cloud one otherwise.
   cloud_nodegroup_config = var.dedicated_nodegroup_config == null ? {
-    cpus         = var.cpus
-    ram_mb       = var.ram_mb
+    flavor_id    = var.flavor_id
+    cpus         = var.flavor_id == null ? var.cpus : null
+    ram_mb       = var.flavor_id == null ? var.ram_mb : null
     volume_gb    = var.volume_gb
     volume_type  = var.volume_type
     local_volume = var.local_volume

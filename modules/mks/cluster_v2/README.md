@@ -45,6 +45,23 @@ It replaces the [cluster](../cluster) module, which uses `selectel_mks_cluster_v
 
     * `true` - Audit logs are collected and available for export.
 
+  * `private_kube_api` - (Optional) Makes the Kube API available only from the cluster network (Default: false).
+  Changing it creates a new cluster.
+
+  * `cni_type` - (Optional) CNI of the cluster: `CALICO` or `CILIUM` (Default: `CALICO`).
+
+  * `cni_cilium_settings` - (Optional) Cilium settings, only with `cni_type = "CILIUM"`. An object with
+  optional `envoy_daemonset` and `hubble_relay` booleans.
+
+  * `feature_gates` - (Optional) Set of Kubernetes feature gates to enable. The available ones come from the
+  `selectel_mks_feature_gates_v2` data source.
+
+  * `admission_controllers` - (Optional) Set of admission controllers to enable. The available ones come from the
+  `selectel_mks_admission_controllers_v2` data source.
+
+  * `oidc` - (Optional) OpenID Connect provider of the cluster. An object with `provider_name`, `issuer_url`, `client_id`
+  and optional `enabled` (Default: true), `username_claim`, `groups_claim` and `ca_certs`.
+
 ## Outputs
 
   * `cluster_id` - ID of the created MKS cluster.

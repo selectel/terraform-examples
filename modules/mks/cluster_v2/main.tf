@@ -14,7 +14,13 @@ resource "selectel_mks_cluster_v2" "cluster_1" {
   kube_pods_cidr                    = var.kube_pods_cidr
   kube_service_cidr                 = var.kube_service_cidr
   maintenance_window_start          = var.maintenance_window_start
+  private_kube_api                  = var.private_kube_api
+  cni_type                          = var.cni_type
+  cni_cilium_settings               = var.cni_cilium_settings
   kubernetes_options = {
+    feature_gates         = var.feature_gates
+    admission_controllers = var.admission_controllers
+    oidc                  = var.oidc
     audit_logs = {
       enabled = var.enable_audit_logs
     }

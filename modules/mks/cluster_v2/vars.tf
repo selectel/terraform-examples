@@ -55,3 +55,42 @@ variable "maintenance_window_start" {
 variable "enable_audit_logs" {
   default = false
 }
+
+variable "private_kube_api" {
+  default = null
+}
+
+variable "cni_type" {
+  default = null
+}
+
+variable "cni_cilium_settings" {
+  type = object({
+    envoy_daemonset = optional(bool)
+    hubble_relay    = optional(bool)
+  })
+  default = null
+}
+
+variable "feature_gates" {
+  type    = set(string)
+  default = null
+}
+
+variable "admission_controllers" {
+  type    = set(string)
+  default = null
+}
+
+variable "oidc" {
+  type = object({
+    enabled        = optional(bool, true)
+    provider_name  = string
+    issuer_url     = string
+    client_id      = string
+    username_claim = optional(string)
+    groups_claim   = optional(string)
+    ca_certs       = optional(string)
+  })
+  default = null
+}

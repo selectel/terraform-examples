@@ -113,3 +113,57 @@ variable "taints" {
 variable "enable_audit_logs" {
   default = false
 }
+
+# The feature gates and admission controllers available for a Kubernetes version come from the
+# selectel_mks_feature_gates_v2 and selectel_mks_admission_controllers_v2 data sources.
+variable "feature_gates" {
+  type    = set(string)
+  default = null
+}
+
+variable "admission_controllers" {
+  type    = set(string)
+  default = null
+}
+
+# Set provider_name, issuer_url and client_id of your OpenID Connect provider to enable OIDC.
+variable "oidc" {
+  type = object({
+    provider_name  = string
+    issuer_url     = string
+    client_id      = string
+    username_claim = optional(string)
+    groups_claim   = optional(string)
+  })
+  default = null
+}
+
+variable "cni_type" {
+  default = "CILIUM"
+}
+
+variable "cni_cilium_settings" {
+  default = {
+    hubble_relay = true
+  }
+}
+
+variable "private_kube_api" {
+  default = false
+}
+
+variable "enable_autoscale" {
+  default = true
+}
+
+variable "autoscale_min_nodes" {
+  default = 1
+}
+
+variable "autoscale_max_nodes" {
+  default = 3
+}
+
+variable "preemptible" {
+  default = false
+}

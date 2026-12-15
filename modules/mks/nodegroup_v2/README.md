@@ -21,6 +21,15 @@ The cloud variables `cpus`, `ram_mb`, `volume_gb` and `volume_type` are ignored 
 
   * `nodes_count` - Count of worker nodes in the nodegroup (Default: 1).
 
+  * `enable_autoscale` - (Optional) Enables autoscaling of the nodegroup between `autoscale_min_nodes` and `autoscale_max_nodes`.
+  Dedicated nodegroups do not support autoscaling.
+
+  * `autoscale_min_nodes`, `autoscale_max_nodes` - (Optional) Limits of the node count, required with `enable_autoscale = true`.
+
+  * `preemptible` - (Optional) Uses preemptible nodes (Default: false). Cloud nodegroups only.
+
+  * `flavor_id` - (Optional) ID of the flavor of the nodes. With a flavor set, `cpus` and `ram_mb` are ignored.
+
   * `cpus` - CPU count for each node (Default: 1).
 
   * `ram_mb` - RAM count for each node (MB) (Default: 4096).

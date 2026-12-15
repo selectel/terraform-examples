@@ -12,6 +12,27 @@ variable "nodes_count" {
   default = 1
 }
 
+variable "enable_autoscale" {
+  default = null
+}
+
+variable "autoscale_min_nodes" {
+  default = null
+}
+
+variable "autoscale_max_nodes" {
+  default = null
+}
+
+variable "preemptible" {
+  default = null
+}
+
+# With a flavor set, cpus and ram_mb are ignored.
+variable "flavor_id" {
+  default = null
+}
+
 variable "cpus" {
   default = 1
 }

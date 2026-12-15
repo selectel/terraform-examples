@@ -34,6 +34,12 @@ module "kubernetes_cluster" {
   kube_service_cidr                 = var.kube_service_cidr
   maintenance_window_start          = var.maintenance_window_start
   enable_audit_logs                 = var.enable_audit_logs
+  feature_gates                     = var.feature_gates
+  admission_controllers             = var.admission_controllers
+  oidc                              = var.oidc
+  cni_type                          = var.cni_type
+  cni_cilium_settings               = var.cni_cilium_settings
+  private_kube_api                  = var.private_kube_api
 }
 
 module "kubernetes_nodegroup" {
@@ -44,6 +50,10 @@ module "kubernetes_nodegroup" {
   pool                         = module.kubernetes_cluster.pool
   segment                      = var.segment
   nodes_count                  = var.nodes_count
+  enable_autoscale             = var.enable_autoscale
+  autoscale_min_nodes          = var.autoscale_min_nodes
+  autoscale_max_nodes          = var.autoscale_max_nodes
+  preemptible                  = var.preemptible
   cpus                         = var.cpus
   ram_mb                       = var.ram_mb
   volume_gb                    = var.volume_gb

@@ -17,11 +17,11 @@ variable "cluster_name" {
 }
 
 variable "pool" {
-  default = "ru-1"
+  default = "ru-6"
 }
 
-variable "enable_autorepair" {
-  default = true
+variable "cluster_type" {
+  default = "HIGH_AVAILABILITY_MULTI_AZ"
 }
 
 variable "enable_patch_version_auto_upgrade" {
@@ -38,11 +38,11 @@ variable "enable_audit_logs" {
 
 # Dedicated server location of the nodegroup in the pool.
 variable "segment" {
-  default = "SPB-3"
+  default = "MSK-1"
 }
 
 variable "server_config_name" {
-  default = "CL25-NVMe"
+  default = "BL10-SSD"
 }
 
 variable "nodes_count" {

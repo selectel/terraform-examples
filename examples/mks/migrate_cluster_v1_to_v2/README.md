@@ -24,6 +24,9 @@ and the plan would then upgrade the cluster:
 2. Switch the module sources from `modules/mks/cluster` and `modules/mks/nodegroup` to
 `modules/mks/cluster_v2` and `modules/mks/nodegroup_v2`. In the cluster module, `region` is now `pool`
 and `workers_type` is `"CLOUD"`. In the nodegroup module, `availability_zone` is now `segment` and `region` is now `pool`.
+Remove `keypair_name` and `affinity_policy`, and pass `null` instead of `""` for unset values such as `network_id`,
+`subnet_id` and `maintenance_window_start`. For a cluster with `zonal = true`, set `cluster_type = "BASIC"` and
+`enable_patch_version_auto_upgrade = false`.
 
 3. Add the `moved` blocks from `main.tf`, one for the cluster and one for each of its nodegroups, and run
 `terraform plan` with refresh enabled. Every resource must show `has moved to` and no changes. Then run `terraform apply`.

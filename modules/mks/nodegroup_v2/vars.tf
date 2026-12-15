@@ -28,7 +28,7 @@ variable "preemptible" {
   default = null
 }
 
-# With a flavor set, cpus and ram_mb are ignored.
+# With a flavor set, cpus, ram_mb and volume_gb are ignored.
 variable "flavor_id" {
   default = null
 }

@@ -15,7 +15,7 @@ resource "selectel_mks_nodegroup_v2" "nodegroup_1" {
     flavor_id    = var.flavor_id
     cpus         = var.flavor_id == null ? var.cpus : null
     ram_mb       = var.flavor_id == null ? var.ram_mb : null
-    volume_gb    = var.volume_gb
+    volume_gb    = var.flavor_id == null ? var.volume_gb : null
     volume_type  = var.volume_type
     local_volume = var.local_volume
   } : null

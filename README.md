@@ -18,6 +18,7 @@ services.
 │   │   ├── cluster_one_nodegroup
 │   │   ├── cluster_one_nodegroup_v2
 │   │   ├── cluster_one_nodegroup_with_net_infra
+│   │   ├── cluster_own_subnet_v2
 │   │   └── migrate_cluster_v1_to_v2
 │   ├── global_router
 │   │   ├── vpc_to_vpc

@@ -38,7 +38,7 @@ module "kubernetes_cluster" {
   admission_controllers             = var.admission_controllers
   oidc                              = var.oidc
   cni_type                          = var.cni_type
-  cni_cilium_settings               = var.cni_cilium_settings
+  cni_cilium_settings               = var.cni_type == "CILIUM" ? var.cni_cilium_settings : null
   private_kube_api                  = var.private_kube_api
 }
 

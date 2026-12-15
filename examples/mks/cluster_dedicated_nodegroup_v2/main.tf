@@ -13,9 +13,19 @@ module "project" {
   project_name = var.project_name
 }
 
+data "selectel_dedicated_location_v1" "server_location" {
+  project_id = module.project.project_id
+  filter {
+    name = var.segment
+  }
+}
+
 data "selectel_dedicated_configuration_v1" "server_config" {
-  project_id  = module.project.project_id
-  deep_filter = jsonencode({ name = var.server_config_name })
+  project_id = module.project.project_id
+  filter {
+    name        = var.server_config_name
+    location_id = data.selectel_dedicated_location_v1.server_location.locations[0].id
+  }
 }
 
 data "selectel_dedicated_price_plan_v1" "server_price_plan" {
@@ -36,8 +46,8 @@ module "kubernetes_cluster" {
   project_id                        = module.project.project_id
   pool                              = var.pool
   kube_version                      = data.selectel_mks_kube_versions_v2.versions.default_version
+  cluster_type                      = var.cluster_type
   workers_type                      = "DEDICATED"
-  enable_autorepair                 = var.enable_autorepair
   enable_patch_version_auto_upgrade = var.enable_patch_version_auto_upgrade
   maintenance_window_start          = var.maintenance_window_start
   enable_audit_logs                 = var.enable_audit_logs

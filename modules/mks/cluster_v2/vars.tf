@@ -17,7 +17,7 @@ variable "workers_type" {
 }
 
 variable "enable_autorepair" {
-  default = true
+  default = null
 }
 
 variable "enable_patch_version_auto_upgrade" {

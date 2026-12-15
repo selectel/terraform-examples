@@ -28,7 +28,7 @@ The cloud variables `cpus`, `ram_mb`, `volume_gb` and `volume_type` are ignored 
 
   * `preemptible` - (Optional) Uses preemptible nodes (Default: false). Cloud nodegroups only.
 
-  * `flavor_id` - (Optional) ID of the flavor of the nodes. With a flavor set, `cpus` and `ram_mb` are ignored.
+  * `flavor_id` - (Optional) ID of the flavor of the nodes. With a flavor set, `cpus`, `ram_mb` and `volume_gb` are ignored.
 
   * `cpus` - CPU count for each node (Default: 1).
 
@@ -46,8 +46,8 @@ The cloud variables `cpus`, `ram_mb`, `volume_gb` and `volume_type` are ignored 
     of the `selectel_dedicated_configuration_v1` data source.
     * `price_plan_uuid` - ID of the price plan of the servers, from the `price_plans[].id` attribute
     of the `selectel_dedicated_price_plan_v1` data source.
-    * `root_size_gb` - (Optional) Size of the root partition of each server in GB, at least `30` (Default: 100).
-    * `create_storage_partition` - (Optional) Creates a storage partition on the fastest disk of each server (Default: true).
+    * `root_size_gb` - (Optional) Size of the root partition of each server in GB (Default: 100).
+    * `create_storage_partition` - (Optional) Turns the disk space left after the root partition into a storage partition on each server (Default: true).
     * `currency` - (Optional) Balance that pays for the servers: `main` or `bonus` (Default: `main`).
 
   * `cidr` - (Optional) CIDR of the dedicated nodegroup network, a private `/24` network, for example, `10.20.30.0/24`.

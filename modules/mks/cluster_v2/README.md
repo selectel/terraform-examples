@@ -19,7 +19,8 @@ It replaces the [cluster](../cluster) module, which uses `selectel_mks_cluster_v
   * `workers_type` - The type of the worker nodes the cluster accepts: `CLOUD` or `DEDICATED` (Default: "CLOUD").
   Use `CLOUD` for a cluster created by `selectel_mks_cluster_v1`.
 
-  * `enable_autorepair` - Reflects if worker nodes are allowed to be reinstalled automatically (Default: true).
+  * `enable_autorepair` - (Optional) Reflects if worker nodes are allowed to be reinstalled automatically.
+  If omitted, the API enables it for a `CLOUD` cluster. Dedicated clusters do not support it.
 
   * `enable_patch_version_auto_upgrade` - (Optional) Specifies if Kubernetes patch version of the cluster is allowed
   to be upgraded automatically. If omitted, it is enabled for all cluster types except `BASIC`.
@@ -29,7 +30,7 @@ It replaces the [cluster](../cluster) module, which uses `selectel_mks_cluster_v
   * `subnet_id` - (Optional) An OpenStack Networking service subnet ID.
 
   * `subnet_cidr` - (Optional) CIDR of the node subnet that the API creates for a `CLOUD` cluster, for example, `10.223.0.0/16`.
-  Not used with `subnet_id`.
+  Cannot be set together with `network_id` or `subnet_id`.
 
   * `cloud_subnet_cidr` - (Optional) CIDR of the cloud subnet of the master nodes of a `DEDICATED` cluster.
 

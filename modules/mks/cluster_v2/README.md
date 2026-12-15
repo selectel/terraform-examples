@@ -39,7 +39,7 @@ It replaces the [cluster](../cluster) module, which uses `selectel_mks_cluster_v
 
   * `maintenance_window_start` - (Optional) UTC time in "hh:mm:ss" format of when the cluster will start its maintenance tasks.
 
-  * `enable_audit_logs` - Enables or disables collection of audit logs, sent as `kubernetes_options.audit_logs.enabled`. Learn how to [configure export of audit logs to a logging system](https://docs.selectel.ru/en/cloud/managed-kubernetes/clusters/logs/#configure-export-of-audit-logs).
+  * `enable_audit_logs` - (Optional) Enables or disables collection of audit logs, sent as `kubernetes_options.audit_logs.enabled`. Learn how to [configure export of audit logs to a logging system](https://docs.selectel.ru/en/cloud/managed-kubernetes/clusters/logs/#configure-export-of-audit-logs).
 
     * `false` (default) - Audit logs are not collected and are not available for export;
 

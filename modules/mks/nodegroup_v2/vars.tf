@@ -28,6 +28,10 @@ variable "volume_type" {
   default = null
 }
 
+variable "local_volume" {
+  default = null
+}
+
 variable "user_data" {
   default = null
 }

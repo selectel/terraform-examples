@@ -29,6 +29,8 @@ The cloud variables `cpus`, `ram_mb`, `volume_gb` and `volume_type` are ignored 
 
   * `volume_type` - (Optional) An OpenStack blockstorage volume type for each node in the `<volume_type>.<segment>` format, for example, `fast.ru-9a`.
 
+  * `local_volume` - (Optional) Puts the nodes on local disks instead of network volumes. With `true`, leave `volume_type` unset.
+
   * `dedicated_nodegroup_config` - (Optional) Dedicated server configuration of the nodes. Changing it creates a new node group.
   An object with:
     * `service_uuid` - ID of the dedicated server configuration, from the `configurations[].id` attribute

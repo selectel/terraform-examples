@@ -67,13 +67,13 @@ module "kubernetes_cluster" {
 module "kubernetes_nodegroup" {
   source = "../../../modules/mks/nodegroup_v2"
 
-  cluster_id  = module.kubernetes_cluster.cluster_id
-  project_id  = module.kubernetes_cluster.project_id
-  pool        = module.kubernetes_cluster.pool
-  segment     = var.segment
-  nodes_count = var.nodes_count
-  cpus        = var.cpus
-  ram_mb      = var.ram_mb
-  volume_gb   = var.volume_gb
-  volume_type = var.volume_type
+  cluster_id   = module.kubernetes_cluster.cluster_id
+  project_id   = module.kubernetes_cluster.project_id
+  pool         = module.kubernetes_cluster.pool
+  segment      = var.segment
+  nodes_count  = var.nodes_count
+  cpus         = var.cpus
+  ram_mb       = var.ram_mb
+  volume_gb    = var.volume_gb
+  local_volume = true
 }

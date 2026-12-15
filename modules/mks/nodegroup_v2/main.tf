@@ -7,10 +7,11 @@ resource "selectel_mks_nodegroup_v2" "nodegroup_1" {
 
   # Exactly one of the two configs is set: a dedicated one when given, a cloud one otherwise.
   cloud_nodegroup_config = var.dedicated_nodegroup_config == null ? {
-    cpus        = var.cpus
-    ram_mb      = var.ram_mb
-    volume_gb   = var.volume_gb
-    volume_type = var.volume_type
+    cpus         = var.cpus
+    ram_mb       = var.ram_mb
+    volume_gb    = var.volume_gb
+    volume_type  = var.volume_type
+    local_volume = var.local_volume
   } : null
 
   dedicated_nodegroup_config = var.dedicated_nodegroup_config

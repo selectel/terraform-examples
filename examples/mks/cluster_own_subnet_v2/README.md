@@ -2,7 +2,7 @@
 
 This environment will create a Selectel Cloud Project with a user, a network with a subnet and a router
 with an external gateway, and a single MKS Cluster with one nodegroup in that subnet,
-using the `selectel_mks_cluster_v2` and `selectel_mks_nodegroup_v2` resources.
+using the `selectel_mks_cluster_v2` and `selectel_mks_nodegroup_v2` resources. The nodes use local disks.
 It is the [cluster_one_nodegroup_with_net_infra](../cluster_one_nodegroup_with_net_infra) example on the
 [cluster_v2](../../../modules/mks/cluster_v2) and [nodegroup_v2](../../../modules/mks/nodegroup_v2) modules.
 

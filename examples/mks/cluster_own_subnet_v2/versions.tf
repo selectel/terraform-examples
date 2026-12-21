@@ -2,7 +2,7 @@ terraform {
   required_providers {
     selectel = {
       source  = "selectel/selectel"
-      version = ">= 9.11.0"
+      version = ">= 9.12.0"
     }
     openstack = {
       source  = "terraform-provider-openstack/openstack"
